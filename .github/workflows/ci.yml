@@ -72,6 +72,11 @@ jobs:
       - name: Install Playwright Chromium with dependencies
         run: npx playwright install --with-deps chromium
 
+      - name: Build Next.js application
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
       - name: Run Playwright tests
         run: npm run test
 
