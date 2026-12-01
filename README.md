@@ -208,13 +208,13 @@ npm run start
 
 ---
 
-## 👤 Author
+<!-- ## 👤 Author
 
 **Supun Yasantha**
 * Website: [supunyasantha.vercel.app](https://supunyasantha.vercel.app)
 * GitHub: [@supunyasanthaofficial](https://github.com/supunyasanthaofficial)
-* LinkedIn: [Supun Yasantha](https://www.linkedin.com/feed/)
-* Email: [supun.yasantha@work.com](mailto:supun.yasantha@work.com)
+* LinkedIn: [Supun Yasantha](https://www.linkedin.com/feed/) -->
+<!-- * Email: [supun.yasantha@work.com](mailto:supun.yasantha@work.com) -->
 
 ---
 
