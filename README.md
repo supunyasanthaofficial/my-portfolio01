@@ -10,6 +10,7 @@ A creative developer portfolio built with a cinematic design language, interacti
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-f43f5e?style=for-the-badge&logo=framer)](https://www.framer.com/motion/)
+[![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?style=for-the-badge&logo=playwright)](https://playwright.dev/)
 
 [Live Demo](https://supunyasantha.vercel.app) • [Report Issue](https://github.com/supunyasanthaofficial/my-portfolio01/issues)
 
@@ -55,12 +56,52 @@ A creative developer portfolio built with a cinematic design language, interacti
 
 ---
 
+## 🗺️ Architecture & Visual Overview
+
+### System & Data Flow
+
+```mermaid
+flowchart LR
+    User["Visitor Browser"] --> App["Next.js 16 App Router"]
+
+    subgraph UI["Interactive Frontend"]
+        App --> WebGL["Three.js / R3F 3D Scenes"]
+        App --> Motion["Framer Motion UI & Command Palette"]
+        App --> Sandbox["Sandpack Code Playground"]
+    end
+
+    subgraph External["Live Client Integrations"]
+        App --> Lanyard["Lanyard API (Discord & Spotify)"]
+        App --> Weather["Open-Meteo API (Kandy Weather)"]
+        App --> GH["GitHub Contribution Graph"]
+    end
+
+    subgraph Backend["Server Route & Security"]
+        App --> Contact["POST /api/contact"]
+        Contact --> Guard["Rate Limit + Honeypot + HTML Escape"]
+        Guard --> Resend["Resend Email API"]
+    end
+```
+
+### CI/CD Pipeline
+
+```mermaid
+flowchart LR
+    Push["Push / PR to master"] --> Lint["Lint & Typecheck (ESLint + tsc)"]
+    Push --> Build["Production Build (next build)"]
+    Push --> E2E["Playwright E2E (build + Chromium tests)"]
+    E2E --> Report["Upload Playwright Report Artifact"]
+```
+
+---
+
 ## 📁 Project Structure
 
 ```text
 my-portfolio01/
+├── .github/workflows/ci.yml    # GitHub Actions CI (lint, typecheck, build, E2E)
 ├── app/                        # Next.js App Router
-│   ├── api/contact/route.ts    # Resend email Route Handler
+│   ├── api/contact/route.ts    # Rate-limited Resend email Route Handler
 │   ├── layout.tsx              # Root layout & font definitions
 │   ├── page.tsx                # Main single-page portfolio
 │   ├── not-found.tsx           # Custom 404 Bug Hunter mini-game
@@ -74,9 +115,13 @@ my-portfolio01/
 │   ├── CommandPalette.tsx      # ⌘K search & quick-actions modal
 │   ├── SpotifyCard.tsx         # Real-time Spotify listening card
 │   ├── LocalTimeWeather.tsx    # Live clock & Open-Meteo weather badge
+│   ├── GithubGraph.tsx         # GitHub contribution activity calendar
 │   ├── CodePlayground.tsx      # Sandpack live code runner
 │   ├── DevStory.tsx            # Scroll-linked journey timeline
 │   ├── ContactForm.tsx         # Interactive contact form
+│   ├── AdaptiveGreeting.tsx    # Time-aware greeting badge
+│   ├── GlitchButton.tsx        # Interactive glitch CTA button
+│   ├── LoadingScreen.tsx       # Initial preloader overlay
 │   ├── FilmIndicator.tsx       # Cinematic scroll-progress indicator
 │   ├── SpotLight.tsx           # Optimized GPU ambient cursor glow
 │   ├── Cursor.tsx              # Fluid spring-physics trailing cursor
@@ -88,9 +133,18 @@ my-portfolio01/
 │   ├── story.ts                # Timeline milestones
 │   ├── navigation.ts           # Navbar routes & social links
 │   └── site-config.ts          # Site info, coordinates & contact details
+├── lib/
+│   └── security.ts             # HTML escaping, email validation & rate limiting
+├── tests/                      # Playwright E2E Test Suite
+│   ├── api-security.spec.ts    # Security headers, validation & honeypot tests
+│   ├── navigation.spec.ts      # Navigation & command palette tests
+│   └── not-found.spec.ts       # 404 page & mini-game tests
 ├── types/                      # Shared TypeScript Interfaces
 │   └── index.ts                # Type definitions for projects, skills, etc.
-└── images/                     # Project thumbnails and hero photography
+├── images/                     # Project thumbnails and hero photography
+├── next.config.ts              # Standalone build & HTTP security headers
+├── playwright.config.ts        # Playwright E2E configuration
+└── SECURITY.md                 # Security policy & reporting instructions
 ```
 
 ---
@@ -133,7 +187,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to preview
 
 ---
 
-## 🛠️ Verification & Build Commands
+## 🛠️ Verification, Testing & Build Commands
 
 ```bash
 # Type check TypeScript without emit
@@ -141,6 +195,9 @@ npx tsc --noEmit
 
 # Run ESLint
 npm run lint
+
+# Run Playwright E2E tests
+npm run test
 
 # Build production bundle
 npm run build
