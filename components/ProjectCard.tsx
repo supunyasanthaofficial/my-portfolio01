@@ -57,6 +57,7 @@ function ProjectCard({
             src={image}
             alt={title}
             fill
+            sizes="(max-width: 768px) 240px, 340px"
             className="object-cover"
             priority={index < 2}
           />
