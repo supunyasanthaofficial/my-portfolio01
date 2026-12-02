@@ -1,6 +1,6 @@
 "use client";
 
-import { useLanyard } from "use-lanyard";
+import { useLanyardWS } from "use-lanyard";
 import { motion, AnimatePresence } from "framer-motion";
 import { Music, ExternalLink, Disc3 } from "lucide-react";
 import Image from "next/image";
@@ -9,7 +9,7 @@ import { SITE_CONFIG } from "@/data/site-config";
 const DISCORD_ID = SITE_CONFIG.discordId;
 
 export default function SpotifyCard() {
-  const { data: presence } = useLanyard(DISCORD_ID as `${bigint}`);
+  const presence = useLanyardWS(DISCORD_ID as `${bigint}`);
   const spotify = presence?.spotify;
 
   // Filter out Spotify advertisements and check for valid song info
