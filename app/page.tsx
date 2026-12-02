@@ -94,6 +94,7 @@ export default function Home() {
                   src={Hero2}
                   alt="Supun Yasantha"
                   fill
+                  sizes="(max-width: 768px) 100vw, 448px"
                   className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out group-hover:scale-105"
                   priority
                 />
