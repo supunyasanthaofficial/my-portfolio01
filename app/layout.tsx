@@ -28,7 +28,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`relative ${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="antialiased" suppressHydrationWarning>
         <CustomCursor />
