@@ -9,6 +9,7 @@ import {
   Mail,
   User,
   History,
+  Briefcase,
   ExternalLink,
   Copy,
   Check,
@@ -58,6 +59,14 @@ export default function CommandPalette() {
         icon: <User className="w-4 h-4 text-blue-400" />,
         shortcut: "G A",
         action: () => scrollTo("about"),
+      },
+      {
+        id: "experience",
+        label: "Work Experience",
+        category: "Navigation",
+        icon: <Briefcase className="w-4 h-4 text-sky-400" />,
+        shortcut: "G E",
+        action: () => scrollTo("experience"),
       },
       {
         id: "skills",
