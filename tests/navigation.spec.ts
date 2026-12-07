@@ -11,9 +11,34 @@ test.describe("Portfolio Navigation and UI", () => {
 
     // Verify main sections exist
     await expect(page.locator("#about")).toBeAttached();
+    await expect(page.locator("#experience")).toBeAttached();
     await expect(page.locator("#skills")).toBeAttached();
     await expect(page.locator("#projects")).toBeAttached();
     await expect(page.locator("#contact")).toBeAttached();
+  });
+
+  test("switches roles and filters in the Experience section", async ({ page }) => {
+    await page.goto("/");
+
+    const experienceSection = page.locator("#experience");
+    await experienceSection.scrollIntoViewIfNeeded();
+    await expect(experienceSection).toBeVisible();
+
+    // Select a different role tab
+    const secondTab = experienceSection.getByRole("tab", {
+      name: /Software Engineering Intern/i,
+    });
+    await secondTab.click();
+    await expect(secondTab).toHaveAttribute("aria-selected", "true");
+    await expect(experienceSection.getByRole("tabpanel")).toContainText(
+      "Software Engineering Intern"
+    );
+
+    // Filter by Full-Time
+    await experienceSection.getByRole("button", { name: "Full-Time" }).click();
+    await expect(experienceSection.getByRole("tabpanel")).toContainText(
+      "Associate Mobile App Developer"
+    );
   });
 
   test("opens and closes command palette via shortcut and button", async ({ page }) => {
