@@ -43,3 +43,19 @@ export interface SocialLink {
   label: string;
   url: string;
 }
+
+export type ExperienceType = "Full-Time" | "Freelance" | "Contract" | "Internship";
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  companyUrl?: string;
+  location: string;
+  period: string;
+  type: ExperienceType;
+  current?: boolean;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
+}
