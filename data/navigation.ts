@@ -2,6 +2,7 @@ import type { NavLink, SocialLink } from "@/types";
 
 export const NAV_LINKS: NavLink[] = [
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience", desktopOnly: true },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "dev-lab", label: "Lab", desktopOnly: true },
