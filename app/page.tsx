@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import Skills from "@/components/Skills";
 import DevStory from "@/components/DevStory";
+import Experience from "@/components/Experience";
 import AdaptiveGreeting from "@/components/AdaptiveGreeting";
 import SpotlightCursor from "@/components/SpotLight";
 import GlitchButton from "@/components/GlitchButton";
@@ -121,6 +122,7 @@ export default function Home() {
         </div>
       </section>
       <DevStory />
+      <Experience />
       <Skills />
       <FeaturedProjects projects={PROJECTS} />
       <CodePlayground />
