@@ -68,6 +68,7 @@ export default function Experience() {
                       ? "bg-blue-500/20 border-blue-500 text-blue-400 font-semibold shadow-sm shadow-blue-500/20"
                       : "bg-neutral-900/60 border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
                   }`}
+                  suppressHydrationWarning
                 >
                   {filter}
                 </button>
@@ -105,6 +106,7 @@ export default function Experience() {
                         ? "bg-neutral-900/90 border-blue-500/50 shadow-lg shadow-blue-950/30"
                         : "bg-neutral-900/40 border-neutral-800/80 hover:border-neutral-700 hover:bg-neutral-900/70"
                     }`}
+                    suppressHydrationWarning
                   >
                     {isSelected && (
                       <motion.span
