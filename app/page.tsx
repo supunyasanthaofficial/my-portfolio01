@@ -65,14 +65,13 @@ export default function Home() {
           style={{ y: textY, opacity: textOpacity, scale: heroScale }}
           className="text-center z-10 px-4 pointer-events-none"
         >
-          <h1 className="text-[10vw] md:text-[8vw] font-black leading-[0.9] italic uppercase tracking-tighter">
+          <h1 className="text-[10vw] md:text-[8vw] font-black leading-[0.9] italic uppercase tracking-tighter drop-shadow-[0_6px_30px_rgba(0,0,0,0.85)]">
             Supun <br /> Yasantha
           </h1>
-          <p className="text-lg md:text-xl font-light tracking-[0.4em] text-gray-400 mt-6 uppercase">
+          <p className="text-lg md:text-xl font-light tracking-[0.4em] text-gray-300 mt-6 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
             Mobile • Web
           </p>
         </motion.div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] animate-pulse pointer-events-none" />
       </section>
       <div className="flex justify-center px-4">
         <AdaptiveGreeting />
