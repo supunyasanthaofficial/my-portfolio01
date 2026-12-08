@@ -60,6 +60,7 @@ export default function Skills() {
                   ? "bg-blue-600 text-white font-bold shadow-lg shadow-blue-600/30"
                   : "text-neutral-400 hover:text-white"
               }`}
+              suppressHydrationWarning
             >
               <Globe className="w-4 h-4" />
               <span>3D Orbit</span>
@@ -72,6 +73,7 @@ export default function Skills() {
                   ? "bg-blue-600 text-white font-bold shadow-lg shadow-blue-600/30"
                   : "text-neutral-400 hover:text-white"
               }`}
+              suppressHydrationWarning
             >
               <LayoutGrid className="w-4 h-4" />
               <span>Grid Cards</span>
@@ -91,6 +93,7 @@ export default function Skills() {
                   ? "bg-blue-500/20 border-blue-500 text-blue-400 font-semibold shadow-sm shadow-blue-500/20"
                   : "bg-neutral-900/60 border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
               }`}
+              suppressHydrationWarning
             >
               {category}
             </button>
