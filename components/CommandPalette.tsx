@@ -181,6 +181,7 @@ export default function CommandPalette() {
         onClick={() => setIsOpen(true)}
         className="fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-neutral-900/90 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700/60 backdrop-blur-xl shadow-2xl transition-all group cursor-pointer text-xs font-mono"
         title="Quick Menu (Cmd + K)"
+        suppressHydrationWarning
       >
         <CommandIcon className="w-3.5 h-3.5 text-blue-400 group-hover:rotate-12 transition-transform" />
         <span>Menu</span>
