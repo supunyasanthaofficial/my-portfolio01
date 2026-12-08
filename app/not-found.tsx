@@ -47,6 +47,7 @@ export default function NotFound() {
           <button 
             onClick={() => setGameStarted(true)}
             className="px-8 py-3 bg-blue-600 text-white rounded-full font-bold hover:bg-blue-700 transition-all"
+            suppressHydrationWarning
           >
             START MINI-GAME
           </button>
